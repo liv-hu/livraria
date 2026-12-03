@@ -1,26 +1,393 @@
+
 @import "tailwindcss";
 
+/* ========================================
+   IDENTIDADE VISUAL
+======================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fff1da;
+  --foreground: #24452c;
+
+  --verde: #87ab76;
+  --verde-escuro: #24452c;
+  --verde-botao: #315c3b;
+
+  --creme: #fff1da;
+  --creme-card: #fff4e2;
+  --borda: #c5d5b9;
+  --fundo-secao: #e8dcc5;
+
+  --superficie: #fff4e2;
+  --superficie-secundaria: #e8dcc5;
+
+  --font-principal: var(--font-libre-baskerville);
+  --font-destaque: var(--font-dancing-script);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-libre-baskerville);
+  --font-serif: var(--font-libre-baskerville);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ========================================
+   CONFIGURAÇÕES GERAIS
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background-color: var(--background);
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+  overscroll-behavior-y: none;
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  margin: 0;
+
+  background-color: var(--background);
+  background-image:
+    linear-gradient(
+      rgba(255, 241, 218, 0.82),
+      rgba(255, 241, 218, 0.82)
+    ),
+    url("/background.png");
+
+  background-repeat: repeat, repeat;
+  background-size: auto, 800px auto;
+  background-position: center top, center top;
+
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-principal), Georgia, serif;
+}
+
+/* FUNDO DAS PÁGINAS */
+
+main {
+  background-color: transparent !important;
+  color: var(--foreground);
+}
+
+#conteudo-principal {
+  background-color: transparent !important;
+}
+
+#conteudo-principal > * {
+  background: transparent !important;
+}
+
+/* TIPOGRAFIA */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-principal), Georgia, serif;
+  color: var(--verde-escuro);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* ========================================
+   BOTÕES
+======================================== */
+
+button:not(.botao-busca):not(.botao-olho) {
+  background-color: var(--verde-botao) !important;
+  color: #ffffff !important;
+  border-color: var(--verde-botao) !important;
+}
+
+a[style*="background-color"]:not(.card-acesso-rapido) {
+  background-color: var(--verde-botao) !important;
+  color: #ffffff !important;
+  border-color: var(--verde-botao) !important;
+}
+
+.botao-busca {
+  background-color: #ffffff !important;
+  color: #24452c !important;
+  border-color: transparent !important;
+}
+
+/* BOTÕES DE MOSTRAR/OCULTAR SENHA */
+
+button.botao-olho {
+  background-color: transparent !important;
+  color: var(--foreground) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+button.botao-olho:hover {
+  background-color: rgba(135, 171, 118, 0.18) !important;
+}
+
+/* ========================================
+   CARDS E SUPERFÍCIES
+======================================== */
+
+[style*="rgb(255, 244, 226)"],
+[style*="#fff4e2"],
+[style*="#FFF4E2"] {
+  background-color: var(--superficie) !important;
+}
+
+[style*="rgb(255, 241, 218)"],
+[style*="#fff1da"],
+[style*="#FFF1DA"] {
+  background-color: var(--background) !important;
+}
+
+[style*="rgb(223, 201, 169)"],
+[style*="#dfc9a9"],
+[style*="#DFC9A9"] {
+  border-color: var(--borda) !important;
+}
+
+/* ========================================
+   CORES DE TEXTO
+======================================== */
+
+[style*="rgb(101, 52, 28)"],
+[style*="#65341c"],
+[style*="#65341C"] {
+  color: var(--foreground) !important;
+}
+
+[style*="rgb(135, 171, 118)"],
+[style*="#87ab76"],
+[style*="#87AB76"] {
+  color: var(--foreground) !important;
+}
+
+/* ========================================
+   CAMPOS DE FORMULÁRIO
+======================================== */
+
+input,
+textarea,
+select {
+  color: var(--foreground);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #667866;
+  opacity: 1;
+}
+
+#busca-cabecalho {
+  background-color: #ffffff !important;
+  color: #24452c !important;
+}
+
+#busca-cabecalho::placeholder {
+  color: #667866 !important;
+}
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+:focus-visible {
+  outline: 3px solid var(--verde-escuro);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::selection {
+  background-color: var(--verde);
+  color: #ffffff;
+}
+
+/* ========================================
+   LEITOR DIGITAL EM TELA CHEIA
+======================================== */
+
+.leitor-digital:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  margin: 0;
+  padding: clamp(16px, 3vw, 40px);
+  overflow-y: auto;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.leitor-digital:fullscreen article {
+  min-height: 45vh !important;
+}
+
+.leitor-digital:fullscreen article p {
+  max-width: 75ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ========================================
+   MODO ESCURO / ALTO CONTRASTE
+======================================== */
+
+html[data-contraste="alto"] {
+  --background: #000000;
+  --foreground: #ffffff;
+
+  --verde: #315c3b;
+  --verde-escuro: #ffffff;
+  --verde-botao: #315c3b;
+
+  --creme: #000000;
+  --creme-card: #171717;
+  --borda: #555555;
+  --fundo-secao: #171717;
+
+  --superficie: #171717;
+  --superficie-secundaria: #222222;
+
+  background-color: #000000 !important;
+}
+
+/* FUNDO ESCURO COM IMAGEM */
+
+html[data-contraste="alto"] body {
+  background-color: #000000 !important;
+
+  background-image:
+    linear-gradient(
+      rgba(0, 0, 0, 0.88),
+      rgba(0, 0, 0, 0.88)
+    ),
+    url("/background2.png") !important;
+
+  background-repeat: repeat, repeat !important;
+  background-size: auto, 800px auto !important;
+  background-position: center top, center top !important;
+
+  color: #ffffff !important;
+}
+
+/* TEXTOS FORA DO LEITOR */
+
+html[data-contraste="alto"] *:not(.leitor-digital):not(.leitor-digital *) {
+  color: #ffffff !important;
+  border-color: #555555 !important;
+}
+
+/* LEITOR DIGITAL MANTÉM OS PRÓPRIOS TEMAS */
+
+html[data-contraste="alto"] .leitor-digital,
+html[data-contraste="alto"] .leitor-digital * {
+  /* Cores controladas pelo componente do leitor */
+}
+
+/* FUNDO PRINCIPAL */
+
+html[data-contraste="alto"] main,
+html[data-contraste="alto"] #conteudo-principal {
+  background-color: transparent !important;
+}
+
+/* CARDS ESCUROS */
+
+html[data-contraste="alto"] [style*="rgb(255, 244, 226)"],
+html[data-contraste="alto"] [style*="#fff4e2"],
+html[data-contraste="alto"] [style*="#FFF4E2"],
+html[data-contraste="alto"] [style*="rgb(255, 241, 218)"],
+html[data-contraste="alto"] [style*="#fff1da"],
+html[data-contraste="alto"] [style*="#FFF1DA"] {
+  background-color: #171717 !important;
+}
+
+/* CABEÇALHO E RODAPÉ */
+
+html[data-contraste="alto"] header,
+html[data-contraste="alto"] footer {
+  background-color: #24452c !important;
+  background-image: url("/fundo-livraria.png") !important;
+  background-repeat: repeat !important;
+  background-size: cover !important;
+  background-position: center !important;
+  border-color: #52765a !important;
+}
+
+/* BOTÕES VERDES */
+
+html[data-contraste="alto"] button:not(.botao-busca),
+html[data-contraste="alto"] a[style*="background-color"] {
+  background-color: #315c3b !important;
+  color: #ffffff !important;
+  border-color: #52765a !important;
+}
+
+/* BUSCA BRANCA */
+
+html[data-contraste="alto"] .botao-busca {
+  background-color: #ffffff !important;
+  color: #24452c !important;
+  border-color: transparent !important;
+}
+
+html[data-contraste="alto"] #busca-cabecalho {
+  background-color: #ffffff !important;
+  color: #24452c !important;
+}
+
+html[data-contraste="alto"] #busca-cabecalho::placeholder {
+  color: #667866 !important;
+}
+
+/* CAMPOS DE FORMULÁRIO */
+
+html[data-contraste="alto"] input:not(#busca-cabecalho):not(.leitor-digital input),
+html[data-contraste="alto"] textarea:not(.leitor-digital textarea),
+html[data-contraste="alto"] select:not(.leitor-digital select) {
+  background-color: #171717 !important;
+  color: #ffffff !important;
+  border-color: #777777 !important;
+}
+
+html[data-contraste="alto"] input::placeholder,
+html[data-contraste="alto"] textarea::placeholder {
+  color: #cccccc !important;
+}
+
+/* FOCO */
+
+html[data-contraste="alto"] :focus-visible {
+  outline: 3px solid #ffffff !important;
+  outline-offset: 4px;
+}
+
+/* SELEÇÃO */
+
+html[data-contraste="alto"] ::selection {
+  background-color: #315c3b;
+  color: #ffffff;
 }
