@@ -9,7 +9,7 @@ type Livro = {
   id: number;
   titulo: string;
   autor: string;
-  genero: string | null;
+  generos: string[];
   imagem: string | null;
 };
 
@@ -49,11 +49,9 @@ export default function BuscaCatalogo({
     "Todos",
     ...Array.from(
       new Set(
-        livros
-          .map((livro) => livro.genero)
-          .filter((genero): genero is string => Boolean(genero))
+        livros.flatMap((livro) => livro.generos)
       )
-    ),
+    ).sort((a, b) => a.localeCompare(b, "pt-BR")),
   ];
 
   // Aplica os filtros nos livros
@@ -66,7 +64,7 @@ export default function BuscaCatalogo({
 
     const correspondeGenero =
       generoSelecionado === "Todos" ||
-      livro.genero === generoSelecionado;
+      livro.generos.includes(generoSelecionado);
 
     const produtosDoLivro = produtos.filter(
       (produto) => produto.livro_id === livro.id
@@ -97,16 +95,21 @@ export default function BuscaCatalogo({
     );
   });
 
-  // Agrupa os livros por gênero
+  // Agrupa os livros por todos os seus gêneros
   const livrosPorGenero = livrosFiltrados.reduce(
     (grupos, livro) => {
-      const genero = livro.genero || "Literatura";
+      const categorias =
+        livro.generos.length > 0
+          ? livro.generos
+          : ["Sem categoria"];
 
-      if (!grupos[genero]) {
-        grupos[genero] = [];
-      }
+      categorias.forEach((genero) => {
+        if (!grupos[genero]) {
+          grupos[genero] = [];
+        }
 
-      grupos[genero].push(livro);
+        grupos[genero].push(livro);
+      });
 
       return grupos;
     },
